@@ -1,0 +1,6 @@
+# poziom;nazwa;symbol;maks_zycie;atak;obrona;zrecznosc
+1;Mały chochlik;c;8;2;0;2
+2;Opętany kultysta;k;14;4;1;4
+3;Pomniejszy demon;d;17;5;2;4
+4;Demon;D;28;7;3;3
+5;Arcydemon;A;45;10;5;6
