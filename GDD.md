@@ -24,6 +24,24 @@ Sterowanie z klawiatury:
 - Atakujemy po prostu wchodząc na potwora.
 - Będą też osobne klawisze do prostych akcji: podnoszenie przedmiotów (G), picie mikstur (P), otwieranie ekwipunku (I) i czekanie tury.
 
+System walki
+Walka odbywa się w turach (jedna istota atakuje drugą na zmianę). Żeby walki nie były za każdym razem takie same, używam losowania za pomocą kostek (1k20 i 1k6).
+
+Każda istota w grze ma cztery główne cechy do walki:
+- Punkty życia (HP) - określa ile istota wytrzyma. Istota żyje dopóki ma więcej niż 0 HP. Może się leczyć (np. miksturą), ale nie ponad swoje maksymalne HP i tylko jak jeszcze żyje.
+- Atak - jak mocno bije, dodaje się do obrażeń.
+- Obrona - ile obrażeń potrafi zablokować pancerzem.
+- Zręczność - decyduje o celności i unikach.
+
+Przebieg pojedynczego ataku:
+- Test trafienia: atakujący rzuca kostką 1k20. Trafia, jeśli (1k20 + jego zręczność) jest większe lub równe (10 + zręczność celu).
+- Wyjątki przy rzucie 1k20: wyrzucenie 1 to zawsze pudło, a wyrzucenie 20 to zawsze trafienie krytyczne, które zadaje podwójne obrażenia.
+- Liczenie obrażeń: po trafieniu atakujący rzuca kostką 1k6 i liczy obrażenia ze wzoru: atak + 1k6 - obrona celu. Minimalne obrażenia po trafieniu to 1 (a przy krytyku wynik mnożymy razy 2).
+
+Dzięki takim cechom różne postacie z gry zachowują się inaczej w walce:
+- Książę jest zwinny, ale przez truciznę ma mało HP i słabszy atak, więc z większym demonem sam ma małe szanse.
+- Gdy kontrolę przejmuje Legat, wszystkie cechy mocno rosną i wtedy można pokonać nawet silnego demona.
+- Nauczyciel ma zrównoważone cechy i dobrą obronę, a ciężkie demony są wolne (niska zręczność), ale bardzo twarde.
 
 
 Cel gry
