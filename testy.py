@@ -1,4 +1,4 @@
-from mapa import Mapa, Istota, Przedmiot
+from mapa import Mapa, Istota, Przedmiot, wczytaj_potwory
 
 # 1. Pusta mapa i zmiana pola
 m = Mapa(4, 4, "#")
@@ -176,7 +176,7 @@ def przeprowadz_walke(istota1, istota2, pokaz_raport=False):
     else:
         zwyciezca = 0
         hp_zwyciezcy = 0
-        nazwa_zwyciezcy = "Remis"
+        nazwa_zwyciezcy = "Nikt"
 
     if pokaz_raport:
         print(f"Koniec po {tury} turach! Wygrywa: {nazwa_zwyciezcy} (zostało {hp_zwyciezcy} HP)")
@@ -198,7 +198,6 @@ def powtorz_walki(wzor1, wzor2, ile_walk=500):
     # powtarzamy walkę wiele razy i zmieniamy kto zaczyna żeby było sprawiedliwie
     wygrane1 = 0
     wygrane2 = 0
-    remisy = 0
     suma_tur = 0
     suma_hp1 = 0
     suma_hp2 = 0
@@ -221,8 +220,6 @@ def powtorz_walki(wzor1, wzor2, ile_walk=500):
             elif wynik["zwyciezca"] == 2:
                 wygrane2 += 1
                 suma_hp2 += wynik["hp_zwyciezcy"]
-            else:
-                remisy += 1
 
             ataki1 += wynik["ataki1"]
             trafienia1 += wynik["trafienia1"]
@@ -239,8 +236,6 @@ def powtorz_walki(wzor1, wzor2, ile_walk=500):
             elif wynik["zwyciezca"] == 2:
                 wygrane1 += 1
                 suma_hp1 += wynik["hp_zwyciezcy"]
-            else:
-                remisy += 1
 
             ataki1 += wynik["ataki2"]
             trafienia1 += wynik["trafienia2"]
@@ -262,15 +257,14 @@ def powtorz_walki(wzor1, wzor2, ile_walk=500):
     print(f"\n[{wzor1.nazwa} vs {wzor2.nazwa}] ({ile_walk} walk)")
     print(f"  {wzor1.nazwa}: {wygrane1} wygranych ({procent1}%), celność {celnosc1}%, krytyki {krytyki1}, śr. HP po wygranej: {sr_hp1}")
     print(f"  {wzor2.nazwa}: {wygrane2} wygranych ({procent2}%), celność {celnosc2}%, krytyki {krytyki2}, śr. HP po wygranej: {sr_hp2}")
-    print(f"  Średnia długość walki: {srednie_tury} tur (remisy: {remisy})")
+    print(f"  Średnia długość walki: {srednie_tury} tur")
 
     return {
         "procent1": procent1,
         "procent2": procent2,
         "celnosc1": celnosc1,
         "celnosc2": celnosc2,
-        "srednie_tury": srednie_tury,
-        "remisy": remisy
+        "srednie_tury": srednie_tury
     }
 
 
@@ -338,5 +332,61 @@ assert r_atak["procent1"] > 60
 assert r_obrona["procent1"] > 60
 assert r_zr["procent1"] > 60
 assert r_zr["celnosc1"] > r_zr["celnosc2"]
+
+# 10. Poziomy wyzwań wrogów wczytane z pliku potwory.txt
+print("\n=== Poziomy wyzwań potworów (z pliku potwory.txt) ===")
+potwory_z_pliku = wczytaj_potwory("potwory.txt")
+assert len(potwory_z_pliku) == 5
+
+for p in potwory_z_pliku:
+    print(f"  Poziom {p.poziom}: {p.status()}")
+
+p1, p2, p3, p4, p5 = potwory_z_pliku
+
+w_p1 = powtorz_walki(wzor_ksiaze, p1, 500)
+w_p2 = powtorz_walki(wzor_ksiaze, p2, 500)
+w_p3 = powtorz_walki(wzor_ksiaze, p3, 500)
+w_p4 = powtorz_walki(wzor_ksiaze, p4, 500)
+w_p5 = powtorz_walki(wzor_ksiaze, p5, 500)
+
+assert w_p1["procent1"] >= 90
+assert 65 <= w_p2["procent1"] <= 90
+assert 40 <= w_p3["procent1"] <= 60
+assert 5 <= w_p4["procent1"] <= 35
+assert w_p5["procent1"] == 0
+
+
+def walka_z_grupa(wzor_bohatera, wzor_wroga, ilu_wrogow):
+    # bohater bije pierwszego żywego wroga, a potem biją wszyscy żywi wrogowie
+    bohater = skopiuj_istote(wzor_bohatera)
+    wrogowie = [skopiuj_istote(wzor_wroga) for _ in range(ilu_wrogow)]
+    tury = 0
+
+    while bohater.czy_zyje() and any(w.czy_zyje() for w in wrogowie) and tury < 200:
+        tury += 1
+        for w in wrogowie:
+            if w.czy_zyje():
+                bohater.atakuj(w)
+                break
+        for w in wrogowie:
+            if w.czy_zyje() and bohater.czy_zyje():
+                w.atakuj(bohater)
+
+    return bohater.czy_zyje()
+
+
+# test dużej grupy najsłabszych potworów
+wygrane_z_grupa = 0
+for _ in range(200):
+    if walka_z_grupa(wzor_ksiaze, p1, 5):
+        wygrane_z_grupa += 1
+procent_grupa = round(wygrane_z_grupa / 200 * 100, 1)
+print(f"\n[Książę vs grupa 5x {p1.nazwa}] (200 walk): wygrane Księcia {wygrane_z_grupa} ({procent_grupa}%)")
+assert procent_grupa < 40
+
+# test najmocniejszego potwora przeciwko rozwiniętemu bohaterowi
+wzor_rozwiniety = Istota("Rozwinięty książę", "@", maks_zycie=42, atak=10, obrona=5, zrecznosc=7)
+w_boss_rozwiniety = powtorz_walki(wzor_rozwiniety, p5, 500)
+assert w_boss_rozwiniety["procent1"] >= 40
 
 print("\nWszystkie testy mapy i systemu walki przeszły poprawnie!")
