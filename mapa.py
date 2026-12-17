@@ -10,7 +10,7 @@ def rzut_kostka(sciany, ile=1):
 
 
 class Istota:
-    def __init__(self, nazwa, symbol="@", maks_zycie=20, atak=4, obrona=2, zrecznosc=3):
+    def __init__(self, nazwa, symbol="@", maks_zycie=20, atak=4, obrona=2, zrecznosc=3, poziom=1):
         self.nazwa = nazwa
         self.symbol = symbol[0]
         self.maks_zycie = maks_zycie
@@ -18,6 +18,7 @@ class Istota:
         self.atak = atak
         self.obrona = obrona
         self.zrecznosc = zrecznosc
+        self.poziom = poziom
 
     def aktualne_zycie(self):
         return self.zycie
@@ -134,6 +135,27 @@ class Przedmiot:
     def __init__(self, nazwa, symbol="*"):
         self.nazwa = nazwa
         self.symbol = symbol[0]
+
+
+def wczytaj_potwory(nazwa_pliku="potwory.txt"):
+    # wczytuje potwory z pliku tekstowego
+    potwory = []
+    with open(nazwa_pliku, "r", encoding="utf-8") as f:
+        for linia in f:
+            linia = linia.strip()
+            if not linia or linia.startswith("#"):
+                continue
+            czesci = linia.split(";")
+            poziom = int(czesci[0])
+            nazwa = czesci[1]
+            symbol = czesci[2]
+            maks_zycie = int(czesci[3])
+            atak = int(czesci[4])
+            obrona = int(czesci[5])
+            zrecznosc = int(czesci[6])
+            potwor = Istota(nazwa, symbol, maks_zycie, atak, obrona, zrecznosc, poziom)
+            potwory.append(potwor)
+    return potwory
 
 
 class Mapa:
