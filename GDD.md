@@ -44,6 +44,15 @@ Dzięki takim cechom różne postacie z gry zachowują się inaczej w walce:
 - Nauczyciel ma zrównoważone cechy i dobrą obronę, a ciężkie demony są wolne (niska zręczność), ale bardzo twarde.
 
 
+Przeciwnicy w grze
+Podczas zejścia w dół podziemi gracz trafia na coraz silniejszych wrogów. Wszystkie potwory są podzielone na 5 poziomów wyzwania:
+
+- Poziom 1: Mały chochlik (c) - drobny, słaby stwór (8 HP, Atak 2, Obrona 0, Zręczność 2). Jeden chochlik nie stanowi problemu, ale gdy otoczy nas cała grupa, walka robi się bardzo niebezpieczna.
+- Poziom 2: Opętany kultysta (k) - szalony wyznawca demonów (14 HP, Atak 4, Obrona 1, Zręczność 4). Książę zazwyczaj wygrywa taki pojedynek, ale wychodzi z niego mocno poraniony.
+- Poziom 3: Pomniejszy demon (d) - typowy potwór z niższych pięter (17 HP, Atak 5, Obrona 2, Zręczność 4). Dla początkującego bohatera to równy przeciwnik (około 50% szans na wygraną).
+- Poziom 4: Demon (D) - duży i wytrzymały przeciwnik (28 HP, Atak 7, Obrona 3, Zręczność 3). Bez rozwoju postaci walka z nim jest bardzo ryzykowna i udaje się wygrać tylko przy dużym szczęściu.
+- Poziom 5: Arcydemon (A) - najgroźniejszy przeciwnik strzegący portali (45 HP, Atak 10, Obrona 5, Zręczność 6). Na początku gry nie da się go pokonać - trzeba najpierw wzmocnić bohatera i zdobyć lepszy ekwipunek.
+
 Cel gry
 Głównym celem gry jest zejście na dół podziemi i powstrzymanie demonów, żeby nie otworzyły portali do świata ludzi.
 
