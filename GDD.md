@@ -1,3 +1,5 @@
+Autor: Rychard Rashkouski
+
 Gatunek i cechy gry
 Robię prostą grę turową typu roguelike w konsoli (grafika ze znaków ASCII). Piszę ją w Pythonie samemu, bez użycia żadnych bibliotek. 
 
@@ -21,6 +23,7 @@ Sterowanie z klawiatury:
 - Postać może chodzić w 8 kierunkach (góra, dół, boki i na skos) za pomocą klawiszy wokół WSAD (albo na strzałkach/numpadzie).
 - Atakujemy po prostu wchodząc na potwora.
 - Będą też osobne klawisze do prostych akcji: podnoszenie przedmiotów (G), picie mikstur (P), otwieranie ekwipunku (I) i czekanie tury.
+
 
 
 Cel gry
